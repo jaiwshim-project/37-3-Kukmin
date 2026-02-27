@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오세훈 라디오카페 | 소개</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="오세훈 라디오카페 | 소개" />
+  <meta property="og:description" content="오세훈 서울시장 라디오카페 소개" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      height: 100vh; overflow: hidden;
+      background: linear-gradient(160deg, #150408 0%, #3a0808 40%, #200810 70%, #150408 100%);
+      display: flex; align-items: stretch; justify-content: center;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body::before {
+      content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(201,21,30,0.20) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(201,21,30,0.14) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(201,21,30,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .profile-card {
+      width: 100%; max-width: 480px;
+      height: 100vh;
+      background: linear-gradient(145deg, #C9151E, #8B0000);
+      border-radius: 0; padding: 3px;
+      position: relative; z-index: 1;
+    }
+
+    .profile-inner {
+      background: linear-gradient(160deg, #3a0808 0%, #280610 50%, #1a0818 100%);
+      border-radius: 0; padding: 10px 20px;
+      position: relative; height: 100%;
+      border: 1px solid rgba(201,21,30,0.6);
+      display: flex; flex-direction: column; justify-content: space-evenly;
+    }
+
+    /* 나사 장식 */
+    .screw {
+      position: absolute; width: 10px; height: 10px;
+      background: linear-gradient(145deg, #C9151E, #8B0000);
+      border-radius: 50%;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.5), 0 0 4px rgba(201,21,30,0.4);
+    }
+    .screw::after {
+      content: ''; position: absolute;
+      top: 50%; left: 50%; width: 60%; height: 1px;
+      background: rgba(255,255,255,0.25); transform: translate(-50%, -50%) rotate(45deg);
+    }
+    .screw-tl { top: 8px; left: 8px; }
+    .screw-tr { top: 8px; right: 8px; }
+    .screw-bl { bottom: 8px; left: 8px; }
+    .screw-br { bottom: 8px; right: 8px; }
+
+    /* 스피커 */
+    .speaker {
+      background: linear-gradient(145deg, #280610, #1e0610);
+      border-radius: 8px; padding: 6px 10px;
+      border: 1px solid rgba(201,21,30,0.5);
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .speaker-label {
+      text-align: center;
+      font-family: 'Orbitron', monospace;
+      font-size: 11px; letter-spacing: 4px;
+      color: #C9151E; font-weight: 700;
+    }
+
+    /* 프로필 헤더 */
+    .profile-header { text-align: center; }
+
+    .avatar {
+      width: 64px; height: 64px; margin: 0 auto 8px;
+      border-radius: 50%;
+      box-shadow: 0 4px 20px rgba(201,21,30,0.5), 0 0 0 3px rgba(201,21,30,0.3);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #C9151E, #8B0000);
+    }
+    .avatar-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px; font-weight: 900; color: #fff;
+      letter-spacing: -1px;
+    }
+
+    .name {
+      font-family: 'Outfit', sans-serif; font-size: 18px;
+      font-weight: 800; color: #F5D4D6;
+      letter-spacing: 2px; margin-bottom: 3px;
+    }
+    .title {
+      font-size: 10px; color: rgba(201,21,30,0.8);
+      letter-spacing: 0.5px;
+    }
+
+    /* 라디오 아이콘 */
+    .radio-icon {
+      text-align: center; margin: 2px 0;
+    }
+    .radio-icon-inner {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, #C9151E, #8B0000);
+      box-shadow: 0 0 18px rgba(201,21,30,0.5), 0 0 0 2px rgba(255,255,255,0.1);
+      font-size: 24px;
+    }
+
+    /* LCD 스타일 소개 */
+    .lcd-box {
+      background: linear-gradient(180deg, #200810, #180608);
+      border-radius: 8px; padding: 10px 14px;
+      border: 1px solid rgba(201,21,30,0.4);
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.3), 0 0 12px rgba(201,21,30,0.08);
+    }
+    .lcd-title {
+      font-family: 'Orbitron', monospace; font-size: 9px;
+      color: #C9151E; letter-spacing: 3px; font-weight: 700;
+      margin-bottom: 6px; text-align: center;
+    }
+    .lcd-text {
+      font-size: 12px; color: #E0B0B0;
+      line-height: 1.65; text-align: center;
+    }
+
+    /* 서비스 섹션 */
+    .section-title {
+      font-family: 'Outfit', sans-serif; font-size: 11px;
+      color: #C9151E; letter-spacing: 2px;
+      margin-bottom: 6px; text-align: center;
+    }
+    .project-list { display: flex; flex-direction: column; gap: 6px; }
+    .project-item {
+      background: rgba(201,21,30,0.08);
+      border: 1px solid rgba(201,21,30,0.25);
+      border-radius: 8px; padding: 8px 12px;
+    }
+    .project-name {
+      font-family: 'Outfit', sans-serif; font-size: 12px;
+      color: #F5D4D6; font-weight: 700; margin-bottom: 3px;
+    }
+    .project-desc {
+      font-size: 10px; color: #D4A0A0; line-height: 1.4;
+    }
+    .project-strong { color: #C9151E; font-weight: 700; }
+
+    /* 링크 버튼 */
+    .link-section { display: flex; justify-content: center; }
+    .link-btn {
+      padding: 8px 24px; border-radius: 20px;
+      background: linear-gradient(135deg, #C9151E, #8B0000);
+      color: #fff; text-decoration: none;
+      font-family: 'Outfit', sans-serif; font-size: 13px;
+      font-weight: 700; letter-spacing: 1px;
+      transition: all 0.2s;
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(201,21,30,0.5);
+    }
+    .link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(201,21,30,0.6);
+      background: linear-gradient(135deg, #D92020, #9B0010);
+    }
+
+    /* 푸터 */
+    .profile-footer {
+      padding-top: 6px;
+      border-top: 1px solid rgba(201,21,30,0.3);
+      text-align: center;
+    }
+    .copyright { font-size: 10px; color: rgba(201,21,30,0.6); }
+  </style>
+</head>
+<body>
+  <div class="profile-card">
+    <div class="profile-inner">
+      <div class="screw screw-tl"></div>
+      <div class="screw screw-tr"></div>
+      <div class="screw screw-bl"></div>
+      <div class="screw screw-br"></div>
+
+      <div class="speaker">
+        <div class="speaker-label">OH SE-HOON RADIOKAFE · 2026 SEOUL</div>
+      </div>
+
+      <div class="profile-header">
+        <div class="avatar">
+          <span class="avatar-text">오세훈</span>
+        </div>
+        <div class="name">오세훈 서울시장</div>
+        <div class="title">국민의힘 · 제39·40대 서울특별시장 · 2026 서울시장 후보</div>
+      </div>
+
+      <div class="lcd-box">
+        <div class="lcd-title">오세훈 라디오카페 소개</div>
+        <div class="lcd-text">
+          안녕하세요, 오세훈입니다.<br><br>
+          서울 시민 여러분과 더 가까이,<br>
+          더 따뜻하게 소통하고 싶어<br>
+          이 라디오카페를 만들었습니다.<br><br>
+          음악처럼 흐르는 시민의 목소리에<br>
+          귀 기울이며, 함께 만들어가는 서울.<br>
+          2026 지방선거, 더 나은 서울을 위해<br>
+          오세훈이 여러분과 함께하겠습니다.
+        </div>
+      </div>
+
+      <div class="radio-icon">
+        <div class="radio-icon-inner">📻</div>
+      </div>
+
+      <div>
+        <div class="section-title">서비스 &amp; 핵심 기능</div>
+        <div class="project-list">
+          <div class="project-item">
+            <div class="project-name"><span class="project-strong">오세훈 라디오카페</span></div>
+            <div class="project-desc">• 나만의 추억 사진과 함께 대한민국 실시간 라디오를 즐기는 웹 앱.<br>• 지인을 초대하여 함께 라디오를 들으면서 채팅을 하고,<br>• 노래 선물과 음성 메시지 선물로 즐거운 소통을 하세요.</div>
+            <div class="project-desc" style="margin-top:7px; padding-top:7px; border-top:1px solid rgba(201,21,30,0.15);">
+              <strong class="project-strong">소확행 아이템 9가지</strong><br>
+              ① 같이듣기 초대 · ② 노래 선물하기 · ③ 노래+음성 선물하기<br>
+              ④ 라디오 엽서 · ⑤ 타임캡슐 · ⑥ DJ 사연<br>
+              ⑦ 음악 궁합 · ⑧ 포토앨범 · ⑨ 일기쓰기
+            </div>
+            <div class="project-desc" style="margin-top:7px; padding-top:7px; border-top:1px solid rgba(201,21,30,0.15);">
+              <strong class="project-strong">오세훈 비전 채널</strong><br>
+              • 교통·주거·문화·복지 핵심 공약을 라디오로 전달.<br>
+              • 2026 서울시장 오세훈의 정책 비전을 한 곳에서.
+            </div>
+            <div class="project-desc" style="margin-top:7px; padding-top:7px; border-top:1px solid rgba(201,21,30,0.15);">
+              <strong class="project-strong">시민 참여 &amp; 소통</strong><br>
+              • 신청곡·사연·엽서로 오세훈 캠프와 직접 소통하세요.<br>
+              • 생일 축하 방송, 기념일 카운트다운 등 시민 맞춤 서비스.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="link-section">
+        <a href="javascript:history.back()" class="link-btn">← 이전으로</a>
+      </div>
+
+      <div class="profile-footer">
+        <div class="copyright">© 2026 오세훈 라디오카페 · 국민의힘 서울시장 캠프</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

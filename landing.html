@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오세훈 라디오카페 - 커피 한 잔과 함께 듣는 나만의 라디오</title>
+<meta name="description" content="오세훈 감성의 실시간 라디오. 음악과 커피 페어링, 서울시 앱 연동, 생일 이벤트까지 — 매장 밖에서도 오세훈와 연결되세요.">
+<meta property="og:title" content="오세훈 라디오카페">
+<meta property="og:description" content="커피 한 잔과 함께 듣는 나만의 라디오카페">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@400;500;600;700&family=Gamja+Flower&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --green: #C9151E;
+  --green-deep: #150408;
+  --green-dark: #3a0808;
+  --green-mid: #2e0808;
+  --green-light: #F5D4D6;
+  --green-pale: #edf7f3;
+  --gold: #C9151E;
+  --gold-light: #e8c87a;
+  --cream: #F2F0EB;
+  --bg-dark: #150408;
+  --bg-mid: #2e0808;
+  --bg-card: rgba(201,21,30,0.08);
+  --neon: #FF3344;
+  --led: #FF5566;
+  --text: #F5D4D6;
+  --text-dim: #CC8888;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* steam / coffee particle overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(1px 1px at 15% 25%, rgba(255,51,68,0.25) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 75% 15%, rgba(201,21,30,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 65%, rgba(245,212,215,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 75%, rgba(255,51,68,0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 85%, rgba(201,21,30,0.12) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 40%, rgba(255,80,100,0.1) 0%, transparent 100%);
+}
+section { position: relative; z-index: 1; }
+.font-display { font-family: 'Orbitron', monospace; }
+
+/* ── Nav ── */
+.nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(21,4,8,0.93);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(201,21,30,0.25);
+  padding: 0 24px;
+  transition: box-shadow 0.3s;
+}
+.nav.scrolled { box-shadow: 0 4px 24px rgba(201,21,30,0.18); }
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.nav-logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem; font-weight: 700;
+  color: var(--green-light);
+  text-decoration: none; letter-spacing: 1.5px;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  color: var(--text-dim); text-decoration: none;
+  font-size: 0.85rem; font-weight: 500;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--green-light); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--green), #8B0000);
+  color: #fff; border: none; border-radius: 20px;
+  padding: 8px 20px; font-weight: 700; font-size: 0.85rem;
+  cursor: pointer; text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.3s;
+  box-shadow: 0 2px 12px rgba(201,21,30,0.3);
+}
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(201,21,30,0.5);
+}
+.nav-strategy {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid rgba(201,21,30,0.5);
+  border-radius: 20px;
+  padding: 7px 16px; font-weight: 700; font-size: 0.82rem;
+  cursor: pointer; text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.3s, background 0.3s;
+  white-space: nowrap;
+}
+.nav-strategy:hover {
+  background: rgba(201,21,30,0.1);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(201,21,30,0.3);
+}
+.nav-toggle {
+  display: none; background: none; border: none;
+  color: var(--green-light); font-size: 1.5rem; cursor: pointer;
+}
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  background:
+    radial-gradient(ellipse at 25% 20%, rgba(201,21,30,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 80%, rgba(139,0,0,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(201,21,30,0.04) 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-mid) 100%);
+}
+.hero-content { max-width: 700px; }
+.hero-icon {
+  display: block;
+  width: 260px;
+  max-width: 80vw;
+  margin: 0 auto 28px;
+  border-radius: 24px;
+  box-shadow:
+    0 0 40px rgba(255,51,68,0.25),
+    0 0 80px rgba(201,21,30,0.15),
+    0 20px 60px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,51,68,0.2);
+}
+.hero-badge {
+  display: inline-block;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.65rem; letter-spacing: 4px;
+  color: var(--green-light);
+  border: 1px solid rgba(201,21,30,0.4);
+  border-radius: 20px; padding: 6px 18px;
+  margin-bottom: 28px; text-transform: uppercase;
+  background: rgba(201,21,30,0.08);
+}
+.hero h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 900;
+  color: var(--green-light);
+  line-height: 1.2; margin-bottom: 20px;
+  text-shadow: 0 0 40px rgba(255,51,68,0.35), 0 0 80px rgba(201,21,30,0.15);
+}
+.hero h1 em { font-style: normal; color: var(--gold-light); }
+.hero p {
+  font-family: 'Gamja Flower', cursive;
+  font-size: clamp(1.15rem, 3vw, 1.45rem);
+  color: var(--text-dim); margin-bottom: 40px;
+  max-width: 500px; margin-left: auto; margin-right: auto;
+}
+.hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--green), #8B0000);
+  color: #fff; padding: 14px 36px; border-radius: 28px;
+  font-weight: 700; font-size: 1rem;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.3s;
+  box-shadow: 0 4px 24px rgba(201,21,30,0.4);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(255,51,68,0.5);
+}
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--green-light);
+  padding: 14px 36px; border-radius: 28px;
+  font-weight: 600; font-size: 1rem; text-decoration: none;
+  border: 1px solid rgba(201,21,30,0.4);
+  transition: background 0.3s, border-color 0.3s;
+}
+.btn-secondary:hover {
+  background: rgba(201,21,30,0.12);
+  border-color: var(--green);
+}
+
+/* ── Divider ── */
+.glow-divider {
+  height: 1px; border: none;
+  background: linear-gradient(90deg, transparent, var(--green), var(--gold), var(--green), transparent);
+  opacity: 0.3; margin: 0;
+}
+
+/* ── Section ── */
+.section { padding: 100px 24px; max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.65rem; letter-spacing: 4px;
+  color: var(--neon); text-transform: uppercase; margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1.4rem, 4vw, 2.1rem);
+  font-weight: 700; color: var(--green-light); margin-bottom: 16px;
+}
+.section-desc {
+  color: var(--text-dim); font-size: 1rem;
+  max-width: 550px; margin-bottom: 48px; line-height: 1.8;
+}
+
+/* ── Features ── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.feature-card {
+  background: rgba(201,21,30,0.08);
+  border: 1px solid rgba(201,21,30,0.22);
+  border-radius: 16px; padding: 28px 22px;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,51,68,0.35);
+  box-shadow: 0 8px 32px rgba(201,21,30,0.15);
+}
+.feature-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 14px;
+  background: rgba(201,21,30,0.15);
+}
+.feature-card h3 {
+  font-family: 'Orbitron', monospace; font-size: 0.9rem; font-weight: 600;
+  color: var(--green-light); margin-bottom: 8px;
+}
+.feature-card p { font-size: 0.84rem; color: var(--text-dim); line-height: 1.6; }
+
+/* ── Screenshots ── */
+.screenshots-section {
+  padding: 100px 24px;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(139,0,0,0.25) 0%, transparent 70%),
+    var(--bg-dark);
+}
+.screenshots-inner { max-width: 1100px; margin: 0 auto; }
+.screenshots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px; margin-top: 48px;
+}
+.screenshot-item {
+  position: relative; border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(201,21,30,0.2);
+  background: rgba(40,8,16,0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.screenshot-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(201,21,30,0.22);
+}
+.screenshot-item img {
+  width: 100%; display: block;
+  aspect-ratio: 9/16; object-fit: cover; object-position: top;
+}
+.screenshot-label {
+  position: absolute; bottom: 0; left: 0; right: 0; padding: 20px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  font-family: 'Orbitron', monospace; font-size: 0.75rem;
+  color: var(--green-light); letter-spacing: 2px;
+}
+
+/* ── Themes ── */
+.themes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+}
+.theme-card {
+  border-radius: 12px; padding: 18px 14px; text-align: center;
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: transform 0.3s, border-color 0.3s; cursor: default;
+}
+.theme-card:hover { transform: translateY(-3px); border-color: rgba(255,51,68,0.3); }
+.theme-swatch {
+  width: 40px; height: 40px; border-radius: 50%;
+  margin: 0 auto 10px; border: 2px solid rgba(255,255,255,0.12);
+}
+.theme-card .name { font-family: 'Orbitron', monospace; font-size: 0.62rem; letter-spacing: 1px; color: var(--text); }
+.theme-card .name-kr { font-size: 0.72rem; color: var(--text-dim); margin-top: 3px; }
+
+/* ── CTA ── */
+.cta-section {
+  padding: 100px 24px; text-align: center;
+  background: radial-gradient(ellipse at 50% 50%, rgba(201,21,30,0.07) 0%, transparent 65%);
+}
+.cta-section .section-title { margin-bottom: 20px; }
+.cta-section p {
+  font-family: 'Gamja Flower', cursive;
+  color: var(--text-dim); font-size: 1.3rem;
+  margin-bottom: 36px; max-width: 480px;
+  margin-left: auto; margin-right: auto;
+}
+
+/* ── Story ── */
+.story-section {
+  padding: 100px 24px; text-align: center;
+  background: radial-gradient(ellipse at 50% 50%, rgba(201,21,30,0.06) 0%, transparent 60%);
+}
+.story-inner { max-width: 600px; margin: 0 auto; }
+.story-quote {
+  font-family: 'Orbitron', monospace; font-size: 3.5rem;
+  color: rgba(255,51,68,0.2); line-height: 1; margin-bottom: -10px;
+}
+.story-text {
+  font-family: 'Gamja Flower', cursive; font-size: 1.3rem;
+  color: var(--text); line-height: 2; margin-bottom: 24px; letter-spacing: 0.5px;
+}
+.story-text.last { color: var(--green-light); font-weight: 500; }
+.story-author {
+  margin-top: 40px; padding-top: 24px;
+  border-top: 1px solid rgba(201,21,30,0.2);
+}
+.story-author-name {
+  display: block; font-family: 'Orbitron', monospace;
+  font-size: 0.9rem; font-weight: 700; margin-bottom: 6px;
+}
+.story-author-name a {
+  color: var(--gold-light); text-decoration: none;
+  text-shadow: 0 0 8px rgba(201,21,30,0.5), 0 0 20px rgba(201,21,30,0.25);
+  transition: text-shadow 0.3s;
+}
+.story-author-name a:hover {
+  text-shadow: 0 0 12px rgba(201,21,30,0.8), 0 0 30px rgba(201,21,30,0.4);
+}
+.story-author-title { font-size: 0.78rem; color: var(--text-dim); letter-spacing: 0.5px; }
+
+/* ── Footer ── */
+.footer {
+  padding: 40px 24px; text-align: center;
+  border-top: 1px solid rgba(201,21,30,0.15);
+}
+.footer p { font-size: 0.8rem; color: var(--text-dim); line-height: 1.8; }
+.footer a { color: var(--green-light); text-decoration: none; }
+.footer .footer-brand {
+  font-family: 'Orbitron', monospace; font-size: 0.72rem;
+  color: var(--gold); letter-spacing: 2px; margin-bottom: 10px;
+}
+
+/* ── Scroll fade ── */
+.fade-up { opacity:0; transform:translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-up.visible { opacity:1; transform:translateY(0); }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .hero { padding: 80px 20px 50px; min-height: auto; }
+  .hero h1 { font-size: 1.9rem; }
+  .hero p { font-size: 1.1rem; }
+  .hero-icon { width: 220px; }
+  .section { padding: 60px 16px; }
+  .features-grid { grid-template-columns: repeat(2,1fr); gap:14px; }
+  .screenshots-section { padding: 60px 16px; }
+  .screenshots-grid { grid-template-columns: repeat(4,1fr); gap:14px; }
+  .themes-grid { grid-template-columns: repeat(3,1fr); gap:10px; }
+  .cta-section, .story-section { padding: 60px 16px; }
+}
+@media (max-width: 480px) {
+  .nav-inner { height: 48px; }
+  .nav-logo { font-size: 0.82rem; letter-spacing: 0.5px; }
+  .nav-cta { padding: 6px 14px; font-size: 0.75rem; }
+  .hero { padding: 70px 16px 40px; }
+  .hero-badge { font-size: 0.58rem; letter-spacing: 3px; padding: 5px 14px; }
+  .hero h1 { font-size: 1.65rem; }
+  .hero p { font-size: 1.05rem; margin-bottom: 22px; }
+  .hero-icon { width: 190px; }
+  .hero-buttons { flex-direction: column; align-items: center; gap: 10px; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; padding: 12px 28px; font-size: 0.9rem; }
+  .section { padding: 48px 14px; }
+  .section-title { font-size: 1.2rem; }
+  .features-grid { grid-template-columns: 1fr; gap: 12px; }
+  .feature-card { padding: 18px 16px; display: flex; align-items: center; gap: 14px; text-align: left; }
+  .feature-icon { min-width: 44px; margin-bottom: 0; }
+  .screenshots-grid { grid-template-columns: repeat(2,1fr); gap: 10px; }
+  .screenshot-label { font-size: 0.58rem; padding: 8px; letter-spacing: 1px; }
+  .themes-grid { grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .theme-card { padding: 12px 6px; }
+  .theme-swatch { width: 32px; height: 32px; }
+  .theme-card .name { font-size: 0.52rem; }
+  .theme-card .name-kr { font-size: 0.62rem; }
+  .story-text { font-size: 1.05rem; }
+  .cta-section p { font-size: 1.05rem; }
+  .footer .footer-brand { font-size: 0.62rem; }
+  .footer p { font-size: 0.72rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#C9151E,#8B0000);font-size:9px;font-weight:900;color:#fff;margin-right:6px;vertical-align:middle;">오</span>
+      OH SE-HOON <span>RADIOKAFE</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">기능</a></li>
+      <li><a href="#screens">화면</a></li>
+      <li><a href="#vision">비전</a></li>
+    </ul>
+    <a href="strategy.html" class="nav-strategy">📋 전략 보기</a>
+    <a href="index.html" class="nav-cta">라디오 입장</a>
+    <button class="nav-toggle" id="navToggle" aria-label="메뉴">&#9776;</button>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-content fade-up">
+    <div class="hero-badge font-display">오세훈 × RadioKafe · 2026 서울시장</div>
+    <div style="width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,#C9151E,#8B0000);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 28px;box-shadow:0 0 60px rgba(201,21,30,0.5),0 0 120px rgba(201,21,30,0.2),0 0 0 2px rgba(255,255,255,0.15);gap:4px;">
+      <span style="font-family:'Outfit',sans-serif;font-size:36px;font-weight:900;color:#fff;line-height:1;">오세훈</span>
+      <span style="font-family:'Orbitron',monospace;font-size:8px;letter-spacing:2px;color:rgba(255,220,220,0.8);">SEOUL MAYOR</span>
+    </div>
+    <h1>오세훈<br><em>라디오카페</em></h1>
+    <p>서울시장 오세훈과 함께하는 디지털 라디오.<br>시민과 소통하는 새로운 방식을 경험하세요</p>
+    <div class="hero-buttons">
+      <a href="index.html" class="btn-primary">&#9654;&ensp;라디오 듣기</a>
+      <a href="#features" class="btn-secondary">&#8595;&ensp;더 알아보기</a>
+    </div>
+  </div>
+</section>
+
+<hr class="glow-divider">
+
+<!-- ── Features ── -->
+<section class="section" id="features">
+  <div class="fade-up">
+    <div class="section-label">Features</div>
+    <div class="section-title">오세훈과 서울이 만나는 라디오</div>
+    <div class="section-desc">오세훈 라디오카페가 제공하는 특별한 기능들. 시민과 시장이 음악으로 연결되는 새로운 소통 공간입니다.</div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fade-up">
+      <div class="feature-icon">📻</div>
+      <h3>오세훈 라디오 채널</h3>
+      <p>대한민국 실시간 라디오를 오세훈 테마로. KBS·MBC·SBS·CBS 등 전 채널을 디지털·아날로그 두 가지 모드로 즐기세요.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🏛️</div>
+      <h3>서울 비전 & 공약 채널</h3>
+      <p>오세훈 서울시장의 핵심 정책과 비전을 라디오 방송 형식으로 전달. 교통·주거·문화·복지 공약을 한 곳에서.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🎂</div>
+      <h3>시민 생일 축하 방송</h3>
+      <p>생년월일을 등록하면 생일 당일 오세훈 라디오카페에서 특별 축하 메시지를 받아보세요. 서울시장의 진심 어린 축하.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">👥</div>
+      <h3>같이 듣기 (소셜 라디오)</h3>
+      <p>QR 스캔으로 가족·친구·동료와 동일한 채널을 동기화. 함께 즐기며 채팅하는 오세훈 소셜 라디오.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🗳️</div>
+      <h3>시민 참여 포인트</h3>
+      <p>청취 시간, 음악 퀴즈, 신청곡, 사연 보내기 등 모든 활동에 서울 시민 참여 포인트가 쌓입니다.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">📸</div>
+      <h3>서울 추억 사진 앨범</h3>
+      <p>오세훈 테마 프레임으로 꾸민 추억 사진첩. 한강, 광화문, 남산과 함께한 소중한 순간을 보관하세요.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🎵</div>
+      <h3>신청곡 & DJ 사연</h3>
+      <p>듣고 싶은 곡을 신청하고 사연을 보내세요. 오세훈 라디오카페 DJ가 특별한 멘트와 함께 전해드립니다.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">💌</div>
+      <h3>라디오 엽서 & 타임캡슐</h3>
+      <p>음악과 함께 친구에게 e-엽서를 보내거나, 2026 서울의 기억을 타임캡슐로 남기세요.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="glow-divider">
+
+<!-- ── Screenshots ── -->
+<section class="screenshots-section" id="screens">
+  <div class="screenshots-inner">
+    <div class="fade-up">
+      <div class="section-label">Screens</div>
+      <div class="section-title">두 가지 모드, 하나의 감성</div>
+      <div class="section-desc">아날로그의 따뜻함과 디지털의 편리함을 모두 경험하세요</div>
+    </div>
+    <div class="screenshots-grid">
+      <div class="screenshot-item fade-up">
+        <img src="스타-홈로그인.png" alt="로그인 화면" loading="lazy">
+        <div class="screenshot-label">Login / Home</div>
+      </div>
+      <div class="screenshot-item fade-up">
+        <img src="스타-디지털.png" alt="디지털 라디오 화면" loading="lazy">
+        <div class="screenshot-label">Digital Mode</div>
+      </div>
+      <div class="screenshot-item fade-up">
+        <img src="스타-아날.png" alt="아날로그 라디오 화면" loading="lazy">
+        <div class="screenshot-label">Analog Mode</div>
+      </div>
+      <div class="screenshot-item fade-up">
+        <img src="스타-사진.png" alt="사진 앨범 화면" loading="lazy">
+        <div class="screenshot-label">Photo Album</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="glow-divider">
+
+<!-- ── Vision / Themes (서울 명소 테마) ── -->
+<section class="section" id="vision">
+  <div class="fade-up">
+    <div class="section-label">Seoul Themes</div>
+    <div class="section-title">11가지 서울 명소 테마</div>
+    <div class="section-desc">서울의 랜드마크처럼, 나만의 라디오 테마를 골라 오세훈과 함께 서울을 느끼세요</div>
+  </div>
+  <div class="themes-grid fade-up">
+    <div class="theme-card" style="background:linear-gradient(145deg,#1a0808,#2a0e0e);">
+      <div class="theme-swatch" style="background:linear-gradient(135deg,#C9151E,#8B0000);"></div>
+      <div class="name" style="color:#FF8888;">OSH RED</div>
+      <div class="name-kr" style="color:#CC6666;">오세훈 레드</div>
+    </div>
+    <div class="theme-card" style="background:linear-gradient(145deg,#0e1a2a,#081428);">
+      <div class="theme-swatch" style="background:linear-gradient(135deg,#1a5fa8,#0d3a6e);"></div>
+      <div class="name" style="color:#88BBFF;">HANGANG</div>
+      <div class="name-kr" style="color:#6699EE;">한강 야경</div>
+    </div>
+    <div class="theme-card" style="background:linear-gradient(145deg,#1a150e,#2a1e0a);">
+      <div class="theme-swatch" style="background:linear-gradient(135deg,#C9151E,#a07830);"></div>
+      <div class="name" style="color:#E8C87A;">GYEONGBOK</div>
+      <div class="name-kr" style="color:#C8A860;">경복궁 골드</div>
+    </div>
+    <div class="theme-card" style="background:linear-gradient(145deg,#0e0e0e,#181818);">
+      <div class="theme-swatch" style="background:linear-gradient(135deg,#444444,#111111);"></div>
+      <div class="name" style="color:#AAAAAA;">NAMSAN</div>
+      <div class="name-kr" style="color:#888888;">남산 미드나잇</div>
+    </div>
+    <div class="theme-card" style="background:linear-gradient(145deg,#e8f0f8,#c8d8e8);">
+      <div class="theme-swatch" style="background:linear-gradient(135deg,#4488cc,#226699);"></div>
+      <div class="name" style="color:#226699;">GWANGHWAMUN</div>
+      <div class="name-kr" style="color:#335577;">광화문 블루</div>
+    </div>
+    <div class="theme-card" style="background:linear-gradient(145deg,#1a1030,#0e0820);">
+      <div class="theme-swatch" style="background:linear-gradient(135deg,#9966ff,#6633cc);"></div>
+      <div class="name" style="color:#BB88FF;">DONGDAEMUN</div>
+      <div class="name-kr" style="color:#9966EE;">동대문 야시장</div>
+    </div>
+    <div class="theme-card" style="background:linear-gradient(145deg,#3a1828,#281018);">
+      <div class="theme-swatch" style="background:linear-gradient(135deg,#ff6688,#cc3355);"></div>
+      <div class="name" style="color:#FF88AA;">HONGDAE</div>
+      <div class="name-kr" style="color:#EE6688;">홍대 핑크</div>
+    </div>
+    <div class="theme-card" style="background:linear-gradient(145deg,#faf6f0,#eee8dc);">
+      <div class="theme-swatch" style="background:linear-gradient(135deg,#c9a882,#a07848);"></div>
+      <div class="name" style="color:#6a4820;">INSADONG</div>
+      <div class="name-kr" style="color:#8a6030;">인사동 크림</div>
+    </div>
+    <div class="theme-card" style="background:linear-gradient(145deg,#0c1a08,#0a1806);">
+      <div class="theme-swatch" style="background:linear-gradient(135deg,#44aa44,#226622);"></div>
+      <div class="name" style="color:#88CC88;">BUKHANSAN</div>
+      <div class="name-kr" style="color:#66AA66;">북한산 그린</div>
+    </div>
+    <div class="theme-card" style="background:linear-gradient(145deg,#2a1c10,#1c1008);">
+      <div class="theme-swatch" style="background:linear-gradient(135deg,#ff8c00,#cc5500);"></div>
+      <div class="name" style="color:#FFAA44;">JAMSIL</div>
+      <div class="name-kr" style="color:#EE8822;">잠실 선셋</div>
+    </div>
+    <div class="theme-card" style="background:linear-gradient(145deg,#160818,#0e0410);">
+      <div class="theme-swatch" style="background:linear-gradient(135deg,#cc44aa,#882277);"></div>
+      <div class="name" style="color:#EE88DD;">ITAEWON</div>
+      <div class="name-kr" style="color:#CC66BB;">이태원 퍼플</div>
+    </div>
+  </div>
+</section>
+
+<hr class="glow-divider">
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="fade-up">
+    <div class="section-title">오세훈과 함께, 지금 시작하세요</div>
+    <p>회원가입 없이 바로 라디오를 들을 수 있어요.<br>오세훈 서울시장의 라디오카페에서 서울의 소리를 들어보세요.</p>
+    <div style="text-align:center; font-size:4rem; margin-bottom:24px;">🏛️</div>
+    <div style="text-align:center;">
+      <a href="index.html" class="btn-primary">&#9654;&ensp;라디오카페 입장</a>
+    </div>
+  </div>
+</section>
+
+<hr class="glow-divider">
+
+<!-- ── Story ── -->
+<section class="story-section">
+  <div class="story-inner fade-up">
+    <div class="section-label">오세훈의 이야기</div>
+    <div class="story-quote">"</div>
+    <p class="story-text">
+      한강의 빛나는 야경을 바라보며<br>
+      서울 시민 한 분 한 분을 떠올립니다.<br>
+      이 도시의 주인은 바로 여러분입니다.
+    </p>
+    <p class="story-text">
+      시민의 목소리를 직접 듣고,<br>
+      함께 만들어가는 서울.<br>
+      오세훈 라디오카페는<br>
+      그 소통의 공간입니다.
+    </p>
+    <p class="story-text last">
+      2026년, 더 나은 서울을 위해<br>
+      오세훈이 여러분 곁에서 함께 하겠습니다.
+    </p>
+    <div class="story-author">
+      <span class="story-author-name"><a href="about.html">오세훈 서울시장</a></span>
+      <span class="story-author-title">국민의힘 · 제39·40대 서울특별시장 · 2026 서울시장 후보</span>
+    </div>
+  </div>
+</section>
+
+<hr class="glow-divider">
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <div class="footer-brand font-display">🏛️ OH SE-HOON RADIOKAFE</div>
+  <p>&copy; 2026 오세훈 라디오카페 &middot; 국민의힘 서울시장 후보 캠프<br>
+  본 사이트는 오세훈 2026 서울시장 선거 캠페인 프로젝트입니다.<br>
+  RadioKafe 기술 제공 &middot; <a href="about.html">캠프 소개</a> &middot; <a href="manual.html">사용법</a> &middot; <a href="strategy.html">전략</a></p>
+</footer>
+
+<script>
+window.addEventListener('load', () => { window.scrollTo(0,0); });
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+document.getElementById('navToggle').addEventListener('click', () => {
+  const links = document.querySelector('.nav-links');
+  if (links.style.display === 'flex') {
+    links.style.display = 'none';
+  } else {
+    links.style.display = 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '60px';
+    links.style.left = '0'; links.style.right = '0';
+    links.style.background = 'rgba(21,4,8,0.97)';
+    links.style.padding = '16px 24px';
+    links.style.gap = '16px';
+    links.style.borderBottom = '1px solid rgba(201,21,30,0.25)';
+  }
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
